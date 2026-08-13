@@ -47,6 +47,7 @@ class AsciiEyeEngine {
   private _visible = true;
   private _raf: number | null = null;
   private _io: IntersectionObserver | null = null;
+  private _ro: ResizeObserver | null = null;
   private _onMove: (e: { clientX: number; clientY: number }) => void;
   private _onResize: () => void;
   private _loop: (t: number) => void;
@@ -94,7 +95,6 @@ class AsciiEyeEngine {
 
     window.addEventListener('mousemove', this._onMove, { passive: true });
     window.addEventListener('touchmove', this._onTouchMove, { passive: true });
-    window.addEventListener('resize', this._onResize);
 
     if ('IntersectionObserver' in window) {
       this._io = new IntersectionObserver(
@@ -106,7 +106,21 @@ class AsciiEyeEngine {
       this._io.observe(container);
     }
 
-    this._resize();
+    // The container's true rendered size isn't always settled yet on the
+    // frame the effect mounts (fonts still loading, flex layout still
+    // resolving, mobile viewport chrome animating). A one-off
+    // getBoundingClientRect() here can lock the canvas at a near-zero
+    // size that a `window` resize event may never come along to fix
+    // (mobile rarely fires one). ResizeObserver instead tracks the
+    // container's actual layout size continuously.
+    if ('ResizeObserver' in window) {
+      this._ro = new ResizeObserver(this._onResize);
+      this._ro.observe(container);
+    } else {
+      window.addEventListener('resize', this._onResize);
+      this._resize();
+    }
+
     this._raf = requestAnimationFrame(this._loop);
   }
 
@@ -118,13 +132,23 @@ class AsciiEyeEngine {
     window.removeEventListener('touchmove', this._onTouchMove);
     window.removeEventListener('resize', this._onResize);
     this._io?.disconnect();
+    this._ro?.disconnect();
     this.canvas.remove();
   }
 
   private _debounce(fn: () => void, ms: number) {
     let t = 0;
+    let first = true;
     return () => {
       window.clearTimeout(t);
+      if (first) {
+        // Fire the initial ResizeObserver callback immediately so the eye
+        // sizes itself to the container's real layout on the first paint
+        // instead of sitting blank for the debounce window.
+        first = false;
+        fn();
+        return;
+      }
       t = window.setTimeout(fn, ms);
     };
   }
