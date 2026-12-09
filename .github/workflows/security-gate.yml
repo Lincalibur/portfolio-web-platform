@@ -18,15 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4 # nosemgrep
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0 
 
       # --- Setup Project Environment ---
       - name: Setup .NET Core
-        uses: actions/setup-dotnet@v4 # nosemgrep
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '9.0.x'
 
       # --- SCAN 1: Software Composition Analysis (A06) ---
       - name: Run Dependency Scan
@@ -34,13 +34,16 @@ jobs:
         continue-on-error: true
         run: |
           echo "Scanning dependencies for known vulnerabilities..."
-          dotnet list package --vulnerable --include-transitive
+          dotnet restore src/Portfolio.Api/Portfolio.Api.csproj
+          dotnet list src/Portfolio.Api/Portfolio.Api.csproj package --vulnerable --include-transitive | tee sca.txt
+          # dotnet list exits 0 even when it finds vulnerabilities, so fail on its report instead
+          if grep -q "has the following vulnerable packages" sca.txt; then exit 1; fi
 
       # --- SCAN 2: Secret Scanning (A02) ---
       - name: Run TruffleHog Secrets Scan
         id: run_secrets
         continue-on-error: true
-        uses: trufflesecurity/trufflehog@main # nosemgrep
+        uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
         with:
           path: ./
           base: ${{ github.event.repository.default_branch }}
