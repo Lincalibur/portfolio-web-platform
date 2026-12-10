@@ -1,66 +1,72 @@
 {
-  "typingLines": [
-    "Hi! I'm Liam Olivier.",
-    "Full-Stack & Systems Engineer",
-    "IoT · PLC · API Security · DevOps"
+  "name": "Liam Olivier",
+  "role": "Full-Stack & Systems Engineer",
+  "location": "Gordons Bay, Western Cape, South Africa",
+  "headline": "I build lean software — and the {hardware} it talks to.",
+  "summary": "Production-ready APIs, background services, automation and embedded integrations. I care about clean architecture, low overhead and systems that keep running when nobody is watching them.",
+  "cvUrl": "",
+  "specs": [
+    { "label": "Function", "value": "Full-stack & systems engineering" },
+    { "label": "Core stack", "value": "C# / .NET 9 · React · Python · SQL" },
+    { "label": "Hardware", "value": "ESP32 · Arduino · Siemens LOGO! PLC" },
+    { "label": "Delivery", "value": "Docker · GitHub Actions · Azure DevOps" },
+    { "label": "Education", "value": "Bachelor of Computing — Belgium Campus" },
+    { "label": "Base", "value": "Western Cape, South Africa" }
+  ],
+  "openTo": "Collaborations on security tools, IoT projects and DevOps automation.",
+  "about": [
+    "My path started in electrical engineering and electronics, then grew into IoT devices, microcontrollers and industrial control logic through a Siemens LOGO! PLC course. Working with ladder logic, physical relays and microcontrollers taught me early that resource constraints force clean software design.",
+    "My Bachelor of Computing at Belgium Campus added modern software patterns, databases and full-stack development. Today I build end-to-end: database migrations and auth, static SPA frontends, CI/CD pipelines — and the firmware on the other end of the Bluetooth link."
   ],
   "quote": "If you can't explain how the packet moves, how the relay clicks, or where the data is stored, you don't fully own the system yet.",
-  "quoteAuthor": "Liam Olivier",
-  "bio": "I build lean, production-ready software, background services, and embedded hardware integrations. Driven by a deep passion for IoT devices, microcontrollers (ESP32 / Arduino), and industrial control logic through a Siemens LOGO! PLC course — my goal is always maximum efficiency, zero unnecessary weight, and rock-solid system stability.",
-  "highlights": [
-    { "icon": "education", "label": "Education", "text": "Bachelor of Computing — Belgium Campus." },
-    { "icon": "globe", "label": "Location", "text": "Gordons Bay, Western Cape, South Africa." },
-    { "icon": "chip", "label": "Hardware & Systems", "text": "IoT / Microcontrollers (ESP32, Arduino), Siemens LOGO! PLC, Electrical Systems (N3/N4)." },
-    { "icon": "fintech", "label": "Core Stack", "text": "C# (.NET 9), JavaScript / Node.js, React, SQL (SQLite / SQL Server), Docker, Python." },
-    { "icon": "shield", "label": "Source Control / DevOps", "text": "GitHub & Azure DevOps — structured repositories, branches, and deployment workflows." },
-    { "icon": "handshake", "label": "Open for", "text": "Collaborations on Open Source security tools, IoT projects, or DevOps automation." }
-  ],
-  "skillGroups": [
+  "background": [
     {
-      "title": "Languages & Frameworks",
-      "skills": [
-        { "name": "C#", "icon": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/csharp-colored.svg" },
-        { "name": "Python", "icon": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/python-colored.svg" },
-        { "name": "JavaScript", "icon": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/javascript-colored.svg" },
-        { "name": "FastAPI", "icon": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/fastapi-colored.svg" }
+      "kind": "Work",
+      "title": "IT Specialist & Developer",
+      "org": "",
+      "period": "",
+      "points": [
+        "Designed and integrated REST APIs and backend services in C# (.NET Core) and Node.js, favouring maintainable architecture over heavy frameworks.",
+        "Structured repositories, branching and deployment workflows on GitHub and Azure DevOps.",
+        "Wrote targeted scripts to automate repetitive system tasks and remove manual configuration work."
       ]
     },
     {
-      "title": "DevOps & Tools",
-      "skills": [
-        { "name": "Docker", "icon": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/docker-colored.svg" },
-        { "name": "Git", "icon": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/git-colored.svg" }
-      ]
+      "kind": "Education",
+      "title": "Bachelor of Computing",
+      "org": "Belgium Campus",
+      "period": "",
+      "points": ["Software patterns, database management and full-stack development."]
     },
     {
-      "title": "Hardware & IoT",
-      "skills": [
-        { "name": "Arduino", "icon": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/arduino-colored.svg" },
-        { "name": "Raspberry Pi", "icon": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/raspberrypi-colored.svg" }
-      ]
+      "kind": "Training",
+      "title": "Siemens LOGO! PLC course",
+      "org": "",
+      "period": "",
+      "points": ["Industrial control logic, ladder logic and relay-based automation."]
+    },
+    {
+      "kind": "Education",
+      "title": "Electrical engineering & electronics (N3/N4)",
+      "org": "HTS John Vorster",
+      "period": "",
+      "points": ["Where the hardware-first mindset started."]
     }
   ],
-  "socials": [
-    {
-      "name": "GitHub",
-      "url": "https://www.github.com/lincalibur",
-      "iconLight": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/github.svg",
-      "iconDark": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/github-dark.svg"
-    },
-    {
-      "name": "LinkedIn",
-      "url": "https://www.linkedin.com/in/liam-olivier-944929278/",
-      "iconLight": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/linkedin.svg",
-      "iconDark": "https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/linkedin-dark.svg"
-    }
+  "skills": [
+    { "group": "Languages", "items": ["C#", "TypeScript", "JavaScript", "Python", "Kotlin", "C++", "SQL", "Bash / PowerShell"] },
+    { "group": "Backend & data", "items": [".NET 9 Minimal APIs", "EF Core", "Node.js", "Flask", "FastAPI", "SQLite", "SQL Server"] },
+    { "group": "Frontend & mobile", "items": ["React", "Vite", "Jetpack Compose", "Flutter"] },
+    { "group": "DevOps & infrastructure", "items": ["GitHub Actions", "Azure DevOps", "Docker", "Debian / Linux", "Cloudflare Tunnel"] },
+    { "group": "Hardware & embedded", "items": ["ESP32 / ESP32-C3 / S3", "Arduino", "Raspberry Pi", "Bluetooth LE", "KiCad", "Siemens LOGO! PLC"] },
+    { "group": "Security", "items": ["JWT & OTP auth", "OWASP checks in CI", "OSINT tooling", "Wireless security research"] }
   ],
   "contact": {
-    "headline": "That's a wrap!",
-    "subheadline": "You made it through the whole story — now let's talk.",
-    "prompt": "Contact me on one of these…",
     "email": "lincalibur@gmail.com",
     "cell": "+27 82 629 0478",
     "github": "https://www.github.com/lincalibur",
-    "linkedin": "https://www.linkedin.com/in/liam-olivier-944929278/"
+    "githubHandle": "lincalibur",
+    "linkedin": "https://www.linkedin.com/in/liam-olivier-944929278/",
+    "linkedinHandle": "liam-olivier"
   }
 }

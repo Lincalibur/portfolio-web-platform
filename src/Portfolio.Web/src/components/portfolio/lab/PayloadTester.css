@@ -1,0 +1,227 @@
+.pt__title {
+  font-size: 1.25rem;
+  margin: 0 0 0.3rem;
+}
+
+.pt__sub {
+  color: var(--text-secondary);
+  max-width: 64ch;
+  margin-bottom: 1.25rem;
+}
+
+.pt__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.pt-preset {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.pt-preset::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+  vertical-align: 0.1em;
+  background: var(--danger);
+}
+
+.pt-preset--clean::before {
+  background: var(--success);
+}
+
+.pt-preset--fp::before {
+  background: var(--warning);
+}
+
+.pt-preset:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.pt-preset--active {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.pt__field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.pt__input {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  padding: 0.75rem 0.9rem;
+}
+
+/* ---------- Result ---------- */
+
+.pt__result {
+  --tone: var(--text-muted);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--tone);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  padding: 1rem 1.25rem 1.25rem;
+  transition: border-color 0.2s;
+}
+
+.pt__result--blocked {
+  --tone: var(--danger);
+}
+
+.pt__result--allowed {
+  --tone: var(--success);
+}
+
+.pt__flow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.pt__node {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  white-space: nowrap;
+}
+
+.pt__node--filter {
+  border-color: var(--tone);
+  color: var(--tone);
+}
+
+.pt__wire {
+  flex: 1;
+  height: 2px;
+  min-width: 16px;
+  background: var(--tone);
+  border-radius: 1px;
+}
+
+.pt__result--blocked .pt__wire--out {
+  background: repeating-linear-gradient(90deg, var(--border-strong) 0 6px, transparent 6px 12px);
+}
+
+.pt__result--blocked .pt__node--api {
+  opacity: 0.45;
+}
+
+.pt__result--allowed .pt__node--api {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.pt__verdict {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.pt__http {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--tone);
+  border-color: color-mix(in srgb, var(--tone) 35%, transparent);
+  background: color-mix(in srgb, var(--tone) 8%, transparent);
+}
+
+.pt__status {
+  font-weight: 600;
+}
+
+.pt__label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.pt__seen {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.pt__seen mark {
+  background: color-mix(in srgb, var(--danger) 18%, transparent);
+  color: var(--danger);
+  border-bottom: 2px solid var(--danger);
+  border-radius: 2px;
+}
+
+.pt__rules {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.pt__rules li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.pt__rules li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--danger);
+  transform: translateY(-1px);
+}
+
+.pt__rule-label {
+  font-weight: 500;
+}
+
+.pt__rules code {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.pt__note {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.pt__note strong {
+  color: var(--text-primary);
+}

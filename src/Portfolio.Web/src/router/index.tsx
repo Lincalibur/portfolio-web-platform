@@ -25,10 +25,10 @@ export const router = createBrowserRouter(
         // Legacy gated routes → open scroll portfolio
         { path: '/gateway', element: <Navigate to="/" replace /> },
         { path: '/gateway/verify', element: <Navigate to="/" replace /> },
-        { path: '/story', element: <Navigate to="/#overview" replace /> },
-        { path: '/story/pipeline', element: <Navigate to="/#pipeline" replace /> },
-        { path: '/story/orchestration', element: <Navigate to="/#security" replace /> },
-        { path: '/story/automation', element: <Navigate to="/#automation" replace /> },
+        { path: '/story', element: <Navigate to="/#top" replace /> },
+        { path: '/story/pipeline', element: <Navigate to="/#lab" replace /> },
+        { path: '/story/orchestration', element: <Navigate to="/#lab" replace /> },
+        { path: '/story/automation', element: <Navigate to="/#lab" replace /> },
         { path: '/story/contact', element: <Navigate to="/#contact" replace /> },
         {
           element: <AdminProtectedRoute />,
