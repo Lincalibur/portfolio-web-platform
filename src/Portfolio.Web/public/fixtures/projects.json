@@ -1,0 +1,180 @@
+{
+  "categories": ["Hardware", "Mobile", "Security", "Automation", "Web", "DevOps"],
+  "projects": [
+    {
+      "id": "healthlog",
+      "title": "HealthLog",
+      "tagline": "Reviving an abandoned smartwatch with a reverse-engineered BLE protocol",
+      "summary": "The Genius F1 smartwatch lost support when its vendor app (WearFit) was abandoned. HealthLog keeps it useful: an Android app speaks the watch's Bluetooth protocol directly, stores readings on the phone and syncs them to GitHub as pull requests. A CI check validates each sync and a public dashboard rebuilds after every merge.",
+      "categories": ["Hardware", "Mobile", "DevOps"],
+      "status": "In progress",
+      "featured": true,
+      "cover": "phone",
+      "stack": ["Kotlin", "Jetpack Compose", "Bluetooth LE", "Room", "Python", "GitHub Actions"],
+      "highlights": [
+        "Reverse-engineered the watch's WearFit BLE protocol and documented it in a protocol write-up.",
+        "Protocol module covered by 28 golden tests built from frames captured off the real watch.",
+        "Watch → phone → pull request → JSON Schema validation → GitHub Pages dashboard.",
+        "Separate workflows for PR validation, dashboard deploys, and Android tests + APK builds."
+      ],
+      "links": { "repo": "https://github.com/Lincalibur/HealthLog" }
+    },
+    {
+      "id": "war-rig-phantom",
+      "title": "War-rig-phantom",
+      "tagline": "Modular, portable wireless-security research kit",
+      "summary": "A set of cooperating ESP32 modules for authorized wireless-security lab work, each with its own screen and job: an active handheld hub with GPS-tagged logging, a passive always-on sniffer that flags trackers and attacks, a GPS-logging status watch, and a Flutter phone app that drives the hub over Bluetooth.",
+      "categories": ["Hardware", "Security", "Mobile"],
+      "status": "Building",
+      "featured": true,
+      "cover": "pcb",
+      "stack": ["C++", "ESP32", "ESP32-C3", "Arduino", "Flutter", "Bluetooth LE", "GPS"],
+      "highlights": [
+        "ESP32-WROOM hub with a 3.5\" parallel TFT and NEO-7M GPS, controlled from a phone over BLE.",
+        "Passive ESP32-C3 sentinel streams to an Arduino readout over one-way UART and never transmits.",
+        "Removable ESP32-C3 + OLED status watch that logs GPS and Wi-Fi scans.",
+        "Public build page with boards, wiring diagram, parts checklist and build order."
+      ],
+      "links": {
+        "repo": "https://github.com/Lincalibur/War-rig-phantom",
+        "live": "https://lincalibur.github.io/War-rig-phantom/"
+      }
+    },
+    {
+      "id": "clientmeetmatic",
+      "title": "ClientMeetMatic",
+      "tagline": "From a spreadsheet of clients to a booked driving day",
+      "summary": "A Windows and Outlook automation tool that validates client addresses, orders visits by priority and live driving distance from the Google Maps APIs, and books back-to-back appointments in Outlook Calendar around business hours, lunch and existing meetings.",
+      "categories": ["Automation"],
+      "status": "Working",
+      "featured": true,
+      "cover": "route",
+      "stack": ["Python", "Google Maps APIs", "Outlook Calendar", "Excel"],
+      "highlights": [
+        "Visits clients by priority tier, choosing the nearest remaining client within each tier.",
+        "Batched Distance Matrix lookups with automatic retry on transient API errors.",
+        "Never overbooks: clients that don't fit the day are reported instead of booked at 9 PM.",
+        "--dry-run preview and a packaged .exe for people without Python."
+      ],
+      "links": { "repo": "https://github.com/Lincalibur/ClientMeetMatic" }
+    },
+    {
+      "id": "portfolio-web-platform",
+      "title": "Portfolio Web Platform",
+      "tagline": "This site — a lean, self-hostable resume platform",
+      "summary": "Built to self-host on a small Debian server: an ASP.NET Core minimal API with SQLite, a React SPA, email OTP and JWT auth, traffic logging with an admin operations dashboard, and CI pipelines for deploys and security checks.",
+      "categories": ["Web", "DevOps", "Security"],
+      "status": "Live",
+      "featured": true,
+      "cover": "browser",
+      "stack": [".NET 9", "EF Core", "SQLite", "React", "TypeScript", "Docker", "GitHub Actions"],
+      "highlights": [
+        "Email OTP → JWT session flow, with SMTP via MailKit.",
+        "Traffic and interaction logging with a retention job and admin dashboard.",
+        "GitHub Actions: static Pages deploy plus an automated OWASP security gate.",
+        "Designed for Docker Compose behind a Cloudflare Tunnel."
+      ],
+      "links": { "repo": "https://github.com/Lincalibur/portfolio-web-platform" }
+    },
+    {
+      "id": "the-field-file",
+      "title": "The Field File",
+      "tagline": "Self-graded security course with unlockable lessons",
+      "summary": "A static learning site with four tracks — cybersecurity fundamentals, OSINT, OPSEC and IoT security. Each lesson ends in a technical challenge that unlocks the next. Answers are checked in the browser against SHA-256 hashes and never stored in plaintext.",
+      "categories": ["Security", "Web", "DevOps"],
+      "status": "Working",
+      "featured": false,
+      "cover": "lock",
+      "stack": ["Python", "HTML / CSS / JS", "Web Crypto API", "GitHub Actions"],
+      "highlights": [
+        "Lesson pages generated from Python content files by a build script.",
+        "Per-visitor progress stored in localStorage — no backend needed.",
+        "Rebuilds and deploys to GitHub Pages on every push."
+      ],
+      "links": { "repo": "https://github.com/Lincalibur/The-Field-File" }
+    },
+    {
+      "id": "evilducky",
+      "title": "EvilDucky",
+      "tagline": "Custom ESP32-S3 USB HID security-testing board",
+      "summary": "A custom board for USB HID security testing: dual USB (native HID plus UART for programming), MicroSD storage and a Wi-Fi web control panel. The hardware is being designed in KiCad.",
+      "categories": ["Hardware", "Security"],
+      "status": "In design",
+      "featured": false,
+      "cover": "chip",
+      "stack": ["ESP32-S3", "KiCad", "USB HID", "MicroSD"],
+      "highlights": [
+        "Dual-USB design: native HID and a separate UART port for programming.",
+        "MicroSD storage and a Wi-Fi web panel for control.",
+        "Schematic and PCB in KiCad."
+      ],
+      "links": { "repo": "https://github.com/Lincalibur/EvilDucky" }
+    },
+    {
+      "id": "license-management-system",
+      "title": "License Management System",
+      "tagline": "Never miss a licence renewal again",
+      "summary": "Tracks software licence keys and expiry dates. A desktop GUI and a Flask web frontend share one SQLite store, with CSV reports and Gmail API warnings for licences expiring within 30 days.",
+      "categories": ["Automation", "Web"],
+      "status": "Working",
+      "featured": false,
+      "cover": "data",
+      "stack": ["Python", "SQLite", "Flask", "CustomTkinter", "Gmail API"],
+      "highlights": [
+        "Two frontends — desktop and web — over one data layer.",
+        "Expiry-warning emails through the Gmail API (OAuth2).",
+        "Read-only demo published to GitHub Pages."
+      ],
+      "links": { "repo": "https://github.com/Lincalibur/License-Management-System" }
+    },
+    {
+      "id": "admt",
+      "title": "Automated Data Migration Tool",
+      "tagline": "Extract → transform → load between files and databases",
+      "summary": "A Flask app for moving tabular data between CSV, Excel, JSON and any SQLAlchemy database, with column mapping during migration and one-off conversions (PDF → Word, SQLite → Excel).",
+      "categories": ["Automation", "Web"],
+      "status": "Working",
+      "featured": false,
+      "cover": "flow",
+      "stack": ["Python", "Flask", "SQLAlchemy", "pandas", "pytest"],
+      "highlights": [
+        "Extractor, Transformer, Loader and FieldMapper classes for generic ETL.",
+        "Drag-and-drop web UI served directly by Flask.",
+        "pytest suite covering converters, the pipeline and the routes."
+      ],
+      "links": { "repo": "https://github.com/Lincalibur/Automated-Data-Migration-Tool" }
+    },
+    {
+      "id": "ghostwire",
+      "title": "GhostWire",
+      "tagline": "Web-based OSINT reconnaissance suite",
+      "summary": "A hub of passive and active open-source-intelligence utilities behind a gatekeeper portal, with a deliberately immersive 'live surveillance feed' interface.",
+      "categories": ["Security", "Web"],
+      "status": "Prototype",
+      "featured": false,
+      "cover": "radar",
+      "stack": ["JavaScript", "HTML", "CSS"],
+      "highlights": [
+        "Central portal for recon utilities.",
+        "Custom terminal-grid interface and boot gate."
+      ],
+      "links": { "repo": "https://github.com/Lincalibur/GhostWire" }
+    },
+    {
+      "id": "employee-onboarding",
+      "title": "Employee Onboarding Automation",
+      "tagline": "Automating IT onboarding end to end",
+      "summary": "A scaffold for automating IT onboarding: account creation, role-based software installs and access rights, with an HR/IT dashboard and progress tracking on the roadmap.",
+      "categories": ["Automation", "DevOps"],
+      "status": "Early stage",
+      "featured": false,
+      "cover": "nodes",
+      "stack": ["Shell", "Python", "Batch"],
+      "highlights": [
+        "Role-based install and access-rights scripts.",
+        "Roadmap for HR system and Teams/Slack integration."
+      ],
+      "links": { "repo": "https://github.com/Lincalibur/Employee-Onboarding-Automation" }
+    }
+  ]
+}
